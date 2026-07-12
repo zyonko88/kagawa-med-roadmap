@@ -220,6 +220,20 @@
   .check input:checked + span { text-decoration: line-through; color: var(--text-muted); }
   .check .prog { font-size: 12px; color: var(--good-text); font-weight: 700; margin-top: 10px; }
 
+  /* ===== 週次サイクル ===== */
+  .cycle { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .cy {
+    background: var(--accent-soft); border-radius: 10px; padding: 12px 14px;
+    font-size: 13px; position: relative;
+  }
+  .cy small { color: var(--text-secondary); font-size: 11.5px; line-height: 1.5; display: block; margin-top: 3px; }
+  .cy-no {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+    margin-right: 6px;
+  }
+
   /* ===== 塾生ページリンク & 質問ボックス ===== */
   .ace-link-btn {
     display: inline-flex; align-items: center; gap: 8px;
@@ -367,9 +381,40 @@
 
   <!-- ===== ロードマップ ===== -->
   <section>
-    <h2><span class="num">02</span>合格までのロードマップ</h2>
-    <p class="lead">現在のフェーズが自動でハイライトされます。日々やることは毎週のエース課題が決める — このマップは「地図」、課題が「今日の一歩」。</p>
+    <h2><span class="num">02</span>合格までのロードマップ — エース課題システムが軸</h2>
+    <p class="lead">エースのカリキュラムは「毎週の課題」で進む。ロードマップの主役は入試日程ではなく、この週次サイクル。</p>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div style="font-size:14px; font-weight:800; margin-bottom:10px;">🔄 エース式・毎週のサイクル（これが勉強のすべて）</div>
+      <div class="cycle">
+        <div class="cy"><span class="cy-no">1</span><b>課題を受け取る</b><br><small>メイン課題は1教科のみ。範囲と「2周完了／復習完了／指示があるまで継続」の指示付き</small></div>
+        <div class="cy"><span class="cy-no">2</span><b>毎日アウトプット</b><br><small>メイン課題＋毎日課題30分（英単語・英文法・計算）。答えを隠して自力再現</small></div>
+        <div class="cy"><span class="cy-no">3</span><b>週末に勉強報告</b><br><small>「完了」or「継続中」を正直に報告。+3周完了なら申請フォームで次の課題を申請可</small></div>
+        <div class="cy"><span class="cy-no">4</span><b>面談で優先順位確認</b><br><small>優先順位のズレ（上滑り）を毎週修正。成績確認は模試のみ</small></div>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:10px;">下のタイムラインは「地図」。実際に何をやるかは毎週の課題が決める。課題と地図が食い違ったら<strong style="color:var(--accent);">課題が正</strong>。</div>
+    </div>
+
     <div class="timeline" id="timeline"></div>
+
+    <div class="card" style="margin-top:6px;">
+      <div style="font-size:14px; font-weight:800; margin-bottom:8px;">📚 習得すべき問題集と目安期間（塾生ページ「習得期間」より・2周完了の目安）</div>
+      <div style="overflow-x:auto;">
+      <table style="max-width:100%;">
+        <thead><tr><th>教科</th><th>問題集</th><th>期間</th><th>備考</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">英語</td><td>DUO／ネクステージ</td><td class="r">各3〜4週</td><td>毎日課題の枠。単語帳・ビンテージ等は代用可</td></tr>
+          <tr><td>基礎英文問題精講／速単必修</td><td class="r">各1〜2週</td><td>構文→長文スピードの順</td></tr>
+          <tr><td>基礎英作文問題精講</td><td class="r">1〜2週</td><td>香川大の自由英作文に直結</td></tr>
+          <tr><td rowspan="2">数学</td><td>基礎問題精講 1A／2B／3</td><td class="r">各1〜2週</td><td><strong>代用不可</strong>。基礎問だけで医学部合格可能</td></tr>
+          <tr><td>合格る計算 1A2B／3</td><td class="r">各6〜8週</td><td>毎日課題の枠。まず正確に→その後速く</td></tr>
+          <tr><td rowspan="2">理科</td><td>宇宙一わかりやすい化学</td><td class="r">2週</td><td>理解補助→不足知識の暗記に使う</td></tr>
+          <tr><td>基礎問題精講 化学・生物</td><td class="r">各2週</td><td>学校傍用（セミナー等）で代用可。現役は分割で課題が出る</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">現役生スケジュール目安：高3夏休みまでに基礎問3・合格る計算3・理科の後半 → まさに今ここ。1〜2周で終わりではなく、<strong>戻って繰り返して習得度95%</strong>にするのが夏の仕事。</div>
+    </div>
   </section>
 
   <!-- ===== 科目別傾向 ===== -->
@@ -518,26 +563,27 @@ document.addEventListener('mousemove', e => {
 // ===== タイムライン =====
 const phases = [
   {
-    period: '7月中旬 〜 8月末', title: '夏 — 英数理を「95%」に仕上げる',
+    period: '7月中旬 〜 8月末', title: '夏 — 「高3夏まで」の指定問題集を95%に',
     from: [2026, 6, 1], to: [2026, 7, 31],
     items: [
-      { t: '<strong>7月中旬・終業式</strong>：評定確定（4.9見込み）→ 担任に推薦の意思を正式に伝える', key: true },
-      { t: '英数理のエース課題を継続 — 夏が基礎問題集を5周・習得度95%に上げる最大のチャンス' },
-      { t: '毎日課題（英単語・英文法・計算）30分は絶対に切らさない' },
-      { t: '<strong>8月頃</strong>：国語・公共倫理・情報の課題スタート（公共倫理は初学 → 講義型参考書から）' },
-      { t: '<strong>8月下旬</strong>：香川大2027年度推薦募集要項の公表 → 要件・配点を最終確認', key: true },
-      { t: '8月の共テ模試を受験 → 分析（成績確認は模試のみ）' },
+      { t: '<strong>メイン課題（1教科ずつ）</strong>：現役生スケジュールの夏の到達点＝基礎問題精講3・理科の後半。課題指示（2周完了／復習完了）に従い、終わったら次へ', key: true },
+      { t: '毎日課題30分：英単語・英文法・合格る計算3 — 1日も切らさない' },
+      { t: '2周で満足しない。夏は「一巡→最初の問題集に戻って5周・習得度95%」に上げる最大のチャンス（並行復習は不要、忘れた頃に戻るのが効果大）' },
+      { t: '<strong>7月中旬・終業式</strong>：評定確定 → 担任に推薦の意思を正式に伝える', key: true },
+      { t: '<strong>8月頃</strong>：国語・公共倫理・情報の課題が追加される（受験校に合わせて個別に出る仕組み。公共倫理は初学→講義型参考書からでOK）' },
+      { t: '<strong>8月下旬</strong>：香川大2027年度推薦募集要項の公表 → 要件を最終確認', key: true },
+      { t: '8月の共テ模試を受験 → 分析（成績確認は模試のみ。定期テスト・確認テストは参考にしない）' },
     ],
   },
   {
-    period: '9月 〜 10月', title: '秋 — 校内推薦手続き＆共テ科目を軌道に',
+    period: '9月 〜 10月', title: '秋 — 課題は反復期へ。国社を毎週の課題に組み込む',
     from: [2026, 8, 1], to: [2026, 9, 31],
     items: [
+      { t: '英数理は「一巡→戻る」の反復で95%を維持しつつ、国社の課題の比重が上がる。優先順位は毎週の面談で確認（自己判断で配分を変えない）', key: true },
       { t: '<strong>校内推薦手続き</strong>（推薦願・校内選考）— 学校の締切を必ず確認', key: true },
       { t: '志望理由書の作成（なぜ医師か・なぜ香川大か）— 面接の土台になる' },
-      { t: '英数理は反復継続、国社の比重を毎週の課題に沿って上げる' },
-      { t: '10月の全統共テ模試・記述模試を受験 → 共テ75%への距離を測る' },
-      { t: '過去問にはまだ手を出さない（エース原則：課題優先）' },
+      { t: '10月の共テ模試・記述模試を受験 → 共テ75%への距離を測る' },
+      { t: '過去問・応用問題集にはまだ手を出さない（基礎問題集の徹底だけで医学部は受かる：760名以上の実績）' },
     ],
   },
   {
@@ -545,28 +591,27 @@ const phases = [
     from: [2026, 10, 1], to: [2026, 10, 21],
     items: [
       { t: '<strong>11月2日〜9日：出願</strong>（調査書・推薦書・志望理由書）', key: true },
-      { t: '小論文対策：医療系テーマの型を練習（2〜3週間で集中的に）' },
-      { t: '面接練習：学校・エースの面談を活用。志望理由書ベースで想定問答' },
-      { t: '<strong>11月21日：推薦試験本番</strong>（小論文・面接）— でも合否は共テで決まる。平常心で', key: true },
+      { t: '小論文・面接対策は直前2〜3週間で集中的に。ただしメイン課題（共テ科目）の手は止めない' },
+      { t: '<strong>11月21日：推薦試験本番</strong>（小論文・面接）— 合否はほぼ共テで決まる。平常心で', key: true },
     ],
   },
   {
     period: '11月22日 〜 1月17日', title: '共テ全振り — 75〜80%を取りに行く',
     from: [2026, 10, 22], to: [2027, 0, 17],
     items: [
-      { t: '推薦試験後は即・共テモードへ切替。国語・公共倫理・理科を最優先', key: true },
-      { t: '12月：2学期期末（定期テスト対策は優先してよい）' },
-      { t: '12月後半〜：共テ予想問題パック・過去問で時間配分の練習' },
+      { t: '課題は共テモードへ。国語・公共倫理・理科の暗記系アウトプットを最優先', key: true },
+      { t: '12月：2学期期末（定期テスト前は定期テスト対策を優先してよい：エース公式ルール）' },
+      { t: '12月後半〜：共テ予想問題・過去問で時間配分の練習（ここも「解きっぱなしNG・分析までがセット」）' },
       { t: '<strong>1月16日・17日：共通テスト本番</strong> — 目標75〜80%（推薦合格圏）', key: true },
     ],
   },
   {
-    period: '1月18日 〜 2月25日', title: '二次対策 — 記述力で勝ち切る',
+    period: '1月18日 〜 2月25日', title: '二次対策 — 基礎の記述への変換',
     from: [2027, 0, 18], to: [2027, 1, 25],
     items: [
       { t: '自己採点 → 共テリサーチ → <strong>前期出願（1月末〜2月上旬）</strong>', key: true },
-      { t: '手元の2025年度過去問（英数化生）に着手 — 90分の時間感覚を作る' },
-      { t: '英語：自由英作文を毎日1本。数学：記述答案を書き切る練習。理科：論述の言葉の練習' },
+      { t: 'ここで初めて過去問解禁：手元の2025年度過去問（英数化生）で90分の時間感覚を作る。ただし「過去問の解説授業を聞く・過去問を質問する」は最悪の勉強法 — 解いて、基礎問題集の該当分野に戻る', key: true },
+      { t: '英語：自由英作文を毎日1本（基礎英作文問題精講の型で）。数学：記述答案を書き切る練習。理科：理由説明を自分の言葉で' },
       { t: '<strong>2月10日：推薦合格発表</strong> — 合格ならここでゴール🌸', key: true },
       { t: '<strong>2月25日：前期試験本番</strong>（英数理各200点＋面接100点）', key: true },
     ],
