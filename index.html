@@ -220,6 +220,47 @@
   .check input:checked + span { text-decoration: line-through; color: var(--text-muted); }
   .check .prog { font-size: 12px; color: var(--good-text); font-weight: 700; margin-top: 10px; }
 
+  /* ===== 塾生ページリンク & 質問ボックス ===== */
+  .ace-link-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff;
+    font-size: 14px; font-weight: 700;
+    padding: 10px 22px; border-radius: 24px;
+    text-decoration: none; margin-top: 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  }
+  .ace-link-btn:hover { filter: brightness(1.08); }
+  .qbox .q-input-row { display: flex; gap: 10px; margin-bottom: 6px; }
+  .qbox input[type="text"] {
+    flex: 1; font-size: 15px; padding: 12px 16px;
+    border: 2px solid var(--grid); border-radius: 12px;
+    background: var(--page); color: var(--text-primary);
+    font-family: inherit;
+  }
+  .qbox input[type="text"]:focus { outline: none; border-color: var(--accent); }
+  .qbox button {
+    background: var(--accent); color: #fff; border: none;
+    font-size: 14px; font-weight: 700; font-family: inherit;
+    padding: 0 24px; border-radius: 12px; cursor: pointer;
+  }
+  .qbox button:hover { filter: brightness(1.08); }
+  .qbox .hint { font-size: 11.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .qbox .hint .tag {
+    display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 10px; padding: 0 10px; margin: 2px 2px; cursor: pointer; font-weight: 600;
+  }
+  .answer {
+    background: var(--accent-soft); border-radius: 12px;
+    padding: 14px 18px; margin-top: 12px;
+    animation: pop .25s ease;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .answer .a-q { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .answer .a-body { font-size: 14px; }
+  .answer .a-src { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+  .answer.fallback { background: var(--surface-1); border: 1px dashed var(--baseline); }
+  .answer a { color: var(--accent); font-weight: 700; }
+
   footer { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 50px; }
   footer .fight { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
 </style>
@@ -234,6 +275,11 @@
     <div class="hero-photo">
       <img src="future-doctor.png" alt="白衣を着た未来の私">
       <div class="cap">✨ 未来の私 — 白衣まであと少し ✨</div>
+    </div>
+    <div>
+      <a class="ace-link-btn" href="https://aceacademy.jp/" target="_blank" rel="noopener">
+        📖 エースアカデミー塾生ページを開く
+      </a>
     </div>
     <div class="countdowns">
       <div class="cd primary">
@@ -379,9 +425,23 @@
     </div>
   </section>
 
+  <!-- ===== 質問ボックス ===== -->
+  <section>
+    <h2><span class="num">05</span>質問ボックス — 迷ったらここで聞く</h2>
+    <p class="lead">勉強の進め方の疑問に、エアカの教えに基づいて即答します。ここにない質問は塾生ページ・毎週の勉強報告で。</p>
+    <div class="card qbox">
+      <div class="q-input-row">
+        <input type="text" id="q-input" placeholder="例：何周すればいい？　過去問はいつから？" autocomplete="off">
+        <button id="q-btn">質問する</button>
+      </div>
+      <div class="hint">よくある質問：<span class="tag">何周する？</span><span class="tag">わからない問題</span><span class="tag">過去問いつから</span><span class="tag">アウトプットとは</span><span class="tag">模試</span><span class="tag">定期テスト</span><span class="tag">英単語のやり方</span><span class="tag">国語社会いつから</span><span class="tag">計算ミス</span><span class="tag">やる気が出ない</span></div>
+      <div id="q-answers"></div>
+    </div>
+  </section>
+
   <!-- ===== 今週のチェックリスト ===== -->
   <section>
-    <h2><span class="num">05</span>いま（7月）やることチェックリスト</h2>
+    <h2><span class="num">06</span>いま（7月）やることチェックリスト</h2>
     <p class="lead">チェックは自動保存されます。</p>
     <div class="card check" id="checklist"></div>
   </section>
@@ -532,6 +592,83 @@ phases.forEach(p => {
     <ul>${p.items.map(i => `<li${i.key ? ' class="key"' : ''}>${i.t}</li>`).join('')}</ul>
   </div>`;
   tl.appendChild(div);
+});
+
+// ===== 質問ボックス =====
+const QA = [
+  { kw: ['何周', '周回', '繰り返', '回数', '何回'],
+    q: '問題集は何周すればいい？',
+    a: '5周以上が目安。1〜2周ではほぼ効果なし、3周から伸び始め、5周以上で多くの人が伸びます。ゴールは周回数ではなく「習得度95%以上」— 答えを隠してすらすら再現できる状態。1周目は量を減らして（例題だけ等）とにかく早く回すこと。' },
+  { kw: ['わからない', '分からない', '解けない', '難しい', '質問したい', 'つまず'],
+    q: 'わからない問題はどうする？',
+    a: 'すぐ解説を見て、その解法をアウトプット（自力再現）する。自力で解こうと粘るのは時間の無駄。解説を読んでも理解できない問題は一旦飛ばしてOK。質問はしない — 合格者154名の質問数はゼロ。質問する時間で暗記した方が伸びます。' },
+  { kw: ['過去問', '赤本', '二次対策', 'いつから過去問'],
+    q: '過去問はいつから？',
+    a: '共通テスト後（1月18日〜）でOK。それまでは基礎問題集の課題を優先。香川大の二次は標準的な出題なので、基礎の徹底がそのまま二次対策になります。手元に2025年度の過去問（英数化生）があるので、共テ後に90分の時間感覚を作る練習に使いましょう。' },
+  { kw: ['アウトプット', 'やり方', '勉強法', '効率'],
+    q: 'アウトプットって何？',
+    a: '「答えを隠して、何も見ずに自力で再現すること」。授業を聞くだけ・解説を書き写す・まとめノート作りは効果ほぼゼロ。数学は計算過程まで自力で、英単語は日本語を隠して、理科は「なぜそうなるか」を自分の言葉で。' },
+  { kw: ['模試', '成績', '判定', '偏差値'],
+    q: '模試はどう使う？',
+    a: '成績確認は模試のみ（定期テストや確認テストは参考にしない）。受けたら必ず分析して、勉強方法が合っているか確認する。判定に一喜一憂しない — 基礎徹底を続けた人が最後に伸びます。数学偏差値50台からの国立医合格例も多数。' },
+  { kw: ['定期テスト', '学校の', 'テスト前', '期末', '中間'],
+    q: '定期テストと課題どっち優先？',
+    a: '定期テスト前は定期テスト対策を優先してよい（エース公式ルール）。特にあなたは推薦狙いなので定期テストは大事…でしたが、3年1学期で評定は確定済み。今後は課題優先度を上げてOK。迷ったら週次面談で確認。' },
+  { kw: ['英単語', 'DUO', '単語帳', '単語の覚え'],
+    q: '英単語のやり方は？',
+    a: 'まず英→日を完璧に、その後日→英。短期間で何周も回す（1周に時間をかけすぎない）。青字優先、青字が未習得のうちは黒字・派生語に手を出さない。苦手な単語は放置せずゴロやピックアップ反復で潰す。毎日課題30分の枠で回し続けること。' },
+  { kw: ['国語', '社会', '公共', '倫理', '情報', '共テ科目'],
+    q: '国語・社会・情報はいつから？',
+    a: '8月頃から課題が出る予定。公共倫理は初学でも8月開始で間に合う設計なので焦らない。ただし香川大は共テ国語が200点と最重量級 — 国語の課題が出たら最優先級で取り組むこと。情報Ⅰは香川大では点数化されない（同点時の順位決定のみ）ので優先度は最低限でOK。' },
+  { kw: ['計算', 'ミス', '合格る', 'ケアレス'],
+    q: '計算ミスが減らない…',
+    a: '順番が大事：まず検算・確認を徹底して「正確に」解けるようになってから、スピードを上げる。ミスだらけのまま速く解く練習をすると、本番でもミスする癖がつきます。合格る計算は毎日課題の枠で継続。' },
+  { kw: ['やる気', 'モチベ', '不安', 'つらい', '疲れ', 'しんどい', '眠い'],
+    q: 'やる気が出ない・不安…',
+    a: '不安になったら「目の前の課題」に戻る。先の見通しを考えても成績は上がりません — 合格までにやるべき内容は決まっていて、毎週の課題がそれを運んでくれます。今日の課題を95%にすること、それだけ。基礎の徹底だけで760名以上が医学部に受かっています。あなたの評定4.9はその積み重ねの証拠。大丈夫。🌸' },
+  { kw: ['推薦', '小論文', '面接', '志望理由'],
+    q: '推薦対策は何をすればいい？',
+    a: '推薦Ⅱの合否はほぼ共通テストで決まる（合格者の大半が75〜80%以上）ので、最大の推薦対策は共テ対策。小論文・面接は試験前の2〜3週間で集中的に。志望理由書は9〜10月に作成し、面接の想定問答の土台にする。' },
+  { kw: ['配点', '何点', 'ボーダー', '合格点', '目標点'],
+    q: '香川大の配点と目標点は？',
+    a: '前期は共テ700点＋二次700点の1400点満点。合格最低点は約71.4%、平均74.8%（2025年度一般枠）なので目標は総合75%。共テは国語200・理科200が重く、英数は各100に圧縮。二次は英数理各200点＋面接100点の全記述式。' },
+  { kw: ['メイン課題', '並行', '複数', '同時', '教科のバランス'],
+    q: '複数の教科を同時にやっていい？',
+    a: 'メイン課題は1教科に絞る（エース公式ルール）。複数同時は好きな教科に偏り、1周が遅くなって効果激減。ただし毎日課題（英単語・英文法・計算）30分は別枠で毎日続ける。2周完了したら次の科目へ、一巡したらまた最初に戻る。' },
+  { kw: ['報告', '完了', '継続中', '申請'],
+    q: '勉強報告のルールは？',
+    a: '「2周完了まで継続」→2周完了で「完了」。「復習完了まで継続」→+2周以上で「完了」（+3周完了なら申請フォームで次の課題を申請可能）。「指示があるまで継続」→常に「継続中」。誤報告は塾生ページの申請フォームから訂正。' },
+  { kw: ['参考書', '問題集', '教材', '青チャート', '違う教材', '代用'],
+    q: '他の問題集を使ってもいい？',
+    a: '現役生は一部代用OK：理科は学校傍用（セミナー等）、英文法はビンテージ等で代用可（学校で解説配布が条件）。ただし数学は代用不可 — 必ず基礎問題精講を使う。青チャート等の分量が多い問題集は他教科の時間を奪い「詰み」リスク。基礎問題精講だけで偏差値70到達例も多数。' },
+];
+const FALLBACK = 'この質問はここに登録されていません。<a href="https://aceacademy.jp/" target="_blank" rel="noopener">エースアカデミー塾生ページ</a>にすべて網羅されているので確認してみてください。それでも解決しなければ、毎週の勉強報告・面談で相談を（個別問題の質問はしないのがエース流。方法の疑問は面談でOK）。';
+const qInput = document.getElementById('q-input');
+const qAnswers = document.getElementById('q-answers');
+function askQuestion() {
+  const text = qInput.value.trim();
+  if (!text) return;
+  const scored = QA.map(item => ({
+    item,
+    score: item.kw.reduce((s, k) => s + (text.includes(k) ? k.length : 0), 0),
+  })).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+  qAnswers.innerHTML = '';
+  if (scored.length === 0) {
+    qAnswers.innerHTML = `<div class="answer fallback"><div class="a-q">「${escapeHtml(text)}」</div><div class="a-body">${FALLBACK}</div></div>`;
+  } else {
+    scored.forEach(({ item }) => {
+      qAnswers.innerHTML += `<div class="answer"><div class="a-q">Q. ${item.q}</div><div class="a-body">${item.a}</div><div class="a-src">— エースアカデミー「勉強法の大原則」より</div></div>`;
+    });
+    qAnswers.innerHTML += `<div class="answer fallback"><div class="a-body">もっと詳しく → <a href="https://aceacademy.jp/" target="_blank" rel="noopener">塾生ページ</a></div></div>`;
+  }
+}
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('q-btn').addEventListener('click', askQuestion);
+qInput.addEventListener('keydown', e => { if (e.key === 'Enter') askQuestion(); });
+document.querySelectorAll('.hint .tag').forEach(tag => {
+  tag.addEventListener('click', () => { qInput.value = tag.textContent; askQuestion(); });
 });
 
 // ===== チェックリスト（localStorage保存） =====
