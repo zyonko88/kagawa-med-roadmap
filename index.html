@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>香川大学医学部医学科 現役合格ロードマップ</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --accent: #e87ba4;          /* magenta: アクセント */
+    --accent-soft: #fdf0f5;
+    --good: #0ca30c;
+    --good-text: #006300;
+    /* 科目カラー（カテゴリカル・固定順） */
+    --c-english: #2a78d6;   /* 英語: blue */
+    --c-math:    #1baf7a;   /* 数学: aqua */
+    --c-science: #eda100;   /* 理科: yellow */
+    --c-kokugo:  #008300;   /* 国語: green */
+    --c-shakai:  #4a3aa7;   /* 地歴公民: violet */
+    --c-mensetsu:#e34948;   /* 面接: red */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-primary: #ffffff;
+      --text-secondary: #c3c2b7;
+      --text-muted: #898781;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --border: rgba(255,255,255,0.10);
+      --accent: #d55181;
+      --accent-soft: #2a1d23;
+      --good: #0ca30c;
+      --good-text: #0ca30c;
+      --c-english: #3987e5;
+      --c-math:    #199e70;
+      --c-science: #c98500;
+      --c-kokugo:  #008300;
+      --c-shakai:  #9085e9;
+      --c-mensetsu:#e66767;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: var(--page);
+    color: var(--text-primary);
+    line-height: 1.7;
+    padding-bottom: 60px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+  /* ===== ヘッダー ===== */
+  header {
+    background: linear-gradient(135deg, var(--accent-soft), var(--surface-1));
+    border-bottom: 1px solid var(--border);
+    padding: 36px 0 28px;
+    text-align: center;
+  }
+  header .uni { font-size: 14px; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+  header h1 { font-size: 26px; margin: 6px 0 4px; }
+  header .sub { font-size: 13px; color: var(--text-secondary); }
+  .hero-photo { margin-top: 22px; }
+  .hero-photo img {
+    width: 170px; height: 170px; object-fit: cover; object-position: 50% 12%;
+    border-radius: 50%;
+    border: 4px solid var(--surface-1);
+    outline: 2px solid var(--accent);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  .hero-photo .cap { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 8px; }
+
+  /* カウントダウン */
+  .countdowns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .cd {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 20px;
+    min-width: 150px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .cd .label { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+  .cd .days { font-size: 32px; font-weight: 800; line-height: 1.2; }
+  .cd .days small { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .cd .date { font-size: 11px; color: var(--text-muted); }
+  .cd.primary { border: 2px solid var(--accent); }
+  .cd.primary .days { color: var(--accent); }
+
+  /* 全体進捗バー */
+  .journey { margin: 20px auto 0; max-width: 560px; }
+  .journey .track { height: 8px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+  .journey .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  .journey .cap { font-size: 11px; color: var(--text-muted); margin-top: 4px; text-align: right; }
+
+  /* ===== セクション共通 ===== */
+  section { margin-top: 44px; }
+  h2 { font-size: 20px; margin-bottom: 4px; }
+  h2 .num { color: var(--accent); margin-right: 6px; }
+  .lead { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; }
+  .card {
+    background: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  /* ===== 配点チャート ===== */
+  .chart-block { margin-bottom: 22px; }
+  .chart-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .chart-note { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .legend .li { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+  .legend .sw { width: 12px; height: 12px; border-radius: 3px; }
+  .stackbar { display: flex; height: 46px; border-radius: 6px; overflow: hidden; gap: 2px; background: var(--surface-1); }
+  .seg {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: #fff; cursor: default;
+    transition: filter .15s;
+  }
+  .seg:hover { filter: brightness(1.12); }
+  .seg .s-name { font-size: 12px; font-weight: 700; line-height: 1.3; }
+  .seg .s-pts { font-size: 11px; opacity: 0.95; line-height: 1.2; }
+  .seg.ink-dark { color: #0b0b0b; }
+  .axis-cap { font-size: 11px; color: var(--text-muted); margin-top: 6px; display: flex; justify-content: space-between; }
+
+  /* ツールチップ */
+  #tooltip {
+    position: fixed; z-index: 50; pointer-events: none;
+    background: var(--text-primary); color: var(--page);
+    font-size: 12px; padding: 6px 10px; border-radius: 8px;
+    opacity: 0; transition: opacity .1s;
+    white-space: nowrap;
+  }
+
+  details.tblv { margin-top: 14px; font-size: 13px; }
+  details.tblv summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
+  table { border-collapse: collapse; margin-top: 10px; width: 100%; max-width: 480px; }
+  th, td { text-align: left; padding: 5px 12px; border-bottom: 1px solid var(--grid); font-size: 13px; }
+  td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+
+  /* 戦略ポイント */
+  .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 18px; }
+  .pt { background: var(--accent-soft); border-radius: 12px; padding: 14px 16px; }
+  .pt .t { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+  .pt .d { font-size: 13px; color: var(--text-secondary); }
+  .pt .t .emoji { margin-right: 4px; }
+
+  /* ===== タイムライン ===== */
+  .timeline { position: relative; padding-left: 26px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px;
+    width: 3px; background: var(--grid); border-radius: 2px;
+  }
+  .phase { position: relative; margin-bottom: 18px; }
+  .phase::before {
+    content: ""; position: absolute; left: -25px; top: 22px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--surface-1); border: 3px solid var(--baseline);
+  }
+  .phase.now::before { border-color: var(--accent); background: var(--accent); }
+  .phase.done::before { border-color: var(--good); background: var(--good); }
+  .phase .card { padding: 16px 20px; }
+  .phase.now .card { border: 2px solid var(--accent); }
+  .phase .ph-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .phase .ph-period { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .phase .ph-title { font-size: 16px; font-weight: 800; }
+  .phase .badge {
+    font-size: 10px; font-weight: 700; color: #fff; background: var(--accent);
+    border-radius: 10px; padding: 1px 10px;
+  }
+  .phase ul { margin: 10px 0 0 2px; list-style: none; }
+  .phase li { font-size: 13.5px; padding-left: 20px; position: relative; margin-bottom: 5px; color: var(--text-secondary); }
+  .phase li::before { content: "✿"; position: absolute; left: 0; color: var(--accent); font-size: 11px; }
+  .phase li strong { color: var(--text-primary); }
+  .phase li.key::before { content: "★"; color: var(--c-science); }
+
+  /* ===== 科目別カード ===== */
+  .subjects { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .subj { border-top: 4px solid var(--baseline); }
+  .subj .s-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .subj h3 { font-size: 15px; }
+  .subj .alloc { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  .subj p { font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
+  .subj .tips { font-size: 12.5px; background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; }
+  .subj .tips b { color: var(--accent); }
+
+  /* ===== エース原則 ===== */
+  .ace ul { list-style: none; }
+  .ace li { padding: 10px 0 10px 40px; position: relative; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .ace li:last-child { border-bottom: none; }
+  .ace li .no {
+    position: absolute; left: 0; top: 10px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ace li small { display: block; color: var(--text-muted); font-size: 12px; }
+
+  /* ===== チェックリスト ===== */
+  .check label {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 0; border-bottom: 1px solid var(--grid);
+    font-size: 14px; cursor: pointer;
+  }
+  .check label:last-child { border-bottom: none; }
+  .check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .check input:checked + span { text-decoration: line-through; color: var(--text-muted); }
+  .check .prog { font-size: 12px; color: var(--good-text); font-weight: 700; margin-top: 10px; }
+
+  footer { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 50px; }
+  footer .fight { font-size: 14px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="uni">KAGAWA UNIVERSITY — FACULTY OF MEDICINE</div>
+    <h1>香川大学 医学部医学科<br>現役合格ロードマップ 🌸</h1>
+    <div class="sub">学校推薦型選抜Ⅱ（一般枠）× 一般選抜（前期）｜エースアカデミー戦術</div>
+    <div class="hero-photo">
+      <img src="future-doctor.png" alt="白衣を着た未来の私">
+      <div class="cap">✨ 未来の私 — 白衣まであと少し ✨</div>
+    </div>
+    <div class="countdowns">
+      <div class="cd primary">
+        <div class="label">🎀 学校推薦 試験日</div>
+        <div class="days" id="cd-suisen">–<small> 日</small></div>
+        <div class="date">2026年11月21日（土）</div>
+      </div>
+      <div class="cd">
+        <div class="label">✏️ 共通テスト</div>
+        <div class="days" id="cd-kyote">–<small> 日</small></div>
+        <div class="date">2027年1月16日・17日</div>
+      </div>
+      <div class="cd">
+        <div class="label">🌸 前期試験</div>
+        <div class="days" id="cd-zenki">–<small> 日</small></div>
+        <div class="date">2027年2月25日（木）</div>
+      </div>
+    </div>
+    <div class="journey">
+      <div class="track"><div class="fill" id="journey-fill" style="width:0%"></div></div>
+      <div class="cap" id="journey-cap">スタート 7/11 → 前期試験 2/25</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== 配点 ===== -->
+  <section>
+    <h2><span class="num">01</span>配点を知る — 戦いのルール</h2>
+    <p class="lead">共通テスト 700点 ＋ 二次試験 700点 ＝ 1400点満点（前期）。同じ700点でも中身が全然違う。</p>
+    <div class="card">
+
+      <div class="legend">
+        <div class="li"><span class="sw" style="background:var(--c-english)"></span>英語</div>
+        <div class="li"><span class="sw" style="background:var(--c-math)"></span>数学</div>
+        <div class="li"><span class="sw" style="background:var(--c-science)"></span>理科</div>
+        <div class="li"><span class="sw" style="background:var(--c-kokugo)"></span>国語</div>
+        <div class="li"><span class="sw" style="background:var(--c-shakai)"></span>地歴公民</div>
+        <div class="li"><span class="sw" style="background:var(--c-mensetsu)"></span>面接</div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">共通テスト（700点）</div>
+        <div class="chart-note">英数が各100点に圧縮され、国語200点・理科200点が重い。情報Ⅰは点数化なし（同点時の順位決定のみ）。</div>
+        <div class="stackbar" id="bar-kyote"></div>
+        <div class="axis-cap"><span>0</span><span>700点</span></div>
+      </div>
+
+      <div class="chart-block">
+        <div class="chart-title">二次試験（700点）</div>
+        <div class="chart-note">英数理が各200点の均等配点＋面接100点。全て記述式。</div>
+        <div class="stackbar" id="bar-niji"></div>
+        <div class="axis-cap"><span>0</span><span>700点</span></div>
+      </div>
+
+      <details class="tblv">
+        <summary>表で見る</summary>
+        <table>
+          <thead><tr><th>科目</th><th class="r">共テ</th><th class="r">二次</th><th class="r">合計</th></tr></thead>
+          <tbody>
+            <tr><td>英語</td><td class="r">100</td><td class="r">200</td><td class="r">300</td></tr>
+            <tr><td>数学</td><td class="r">100</td><td class="r">200</td><td class="r">300</td></tr>
+            <tr><td>理科（化学・生物）</td><td class="r">200</td><td class="r">200</td><td class="r">400</td></tr>
+            <tr><td>国語</td><td class="r">200</td><td class="r">—</td><td class="r">200</td></tr>
+            <tr><td>地歴公民（公共・倫理）</td><td class="r">100</td><td class="r">—</td><td class="r">100</td></tr>
+            <tr><td>面接</td><td class="r">—</td><td class="r">100</td><td class="r">100</td></tr>
+            <tr><td><strong>合計</strong></td><td class="r"><strong>700</strong></td><td class="r"><strong>700</strong></td><td class="r"><strong>1400</strong></td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="points">
+        <div class="pt"><div class="t"><span class="emoji">📌</span>合格ライン（2025年度 一般枠）</div>
+          <div class="d">合格最低点 999.1／1400点（71.4%）、合格平均 1046.7点（74.8%）。<strong>総合75%が現実的な目標ライン。</strong></div></div>
+        <div class="pt"><div class="t"><span class="emoji">🔑</span>共テは「国語・理科」がカギ</div>
+          <div class="d">国語200＋理科200で共テの57%。特に国語は二次で挽回できない一発勝負。8月からの国語課題が合否に直結する。</div></div>
+        <div class="pt"><div class="t"><span class="emoji">💪</span>二次で英数は挽回できる</div>
+          <div class="d">共テで英数は各100点に圧縮 → 共テ英数で多少ミスしても二次の各200点で取り返せる。逆に国社のミスは取り返せない。</div></div>
+        <div class="pt"><div class="t"><span class="emoji">🎀</span>推薦はほぼ「共テ勝負」</div>
+          <div class="d">推薦Ⅱ＝共通テスト＋小論文＋面接。合格者の大半は共テ75〜80%以上。<strong>推薦対策＝共テ対策</strong>と心得る。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ロードマップ ===== -->
+  <section>
+    <h2><span class="num">02</span>合格までのロードマップ</h2>
+    <p class="lead">現在のフェーズが自動でハイライトされます。日々やることは毎週のエース課題が決める — このマップは「地図」、課題が「今日の一歩」。</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- ===== 科目別傾向 ===== -->
+  <section>
+    <h2><span class="num">03</span>科目別 出題傾向と対策</h2>
+    <p class="lead">二次は全科目記述式。手元に2025年度過去問あり（使うのは共テ後、それまでは課題優先）。</p>
+    <div class="subjects">
+      <div class="card subj" style="border-top-color:var(--c-english)">
+        <div class="s-head"><h3>英語（二次）</h3><span class="alloc">200点・90分</span></div>
+        <p>大問3つ：①長文（約550語・英問英答）②長文（約900語・日本語設問）③<strong>自由英作文</strong>。</p>
+        <div class="tips"><b>対策：</b>英作文力が最大のカギ。基礎英文問題精講の構文と基礎英作文問題精講がそのまま武器になる。DUO・ネクステの徹底が土台。</div>
+      </div>
+      <div class="card subj" style="border-top-color:var(--c-math)">
+        <div class="s-head"><h3>数学（二次）</h3><span class="alloc">200点・90分</span></div>
+        <p>大問4つ・全記述。うち3問は医学部専用問題。数Ⅲ含む全範囲から出題、<strong>軌跡・数列が頻出</strong>。</p>
+        <div class="tips"><b>対策：</b>難問は不要。基礎問題精講の解法をすらすら再現できる処理能力＋合格る計算の計算力で標準問題を確実に取る。</div>
+      </div>
+      <div class="card subj" style="border-top-color:var(--c-science)">
+        <div class="s-head"><h3>化学（二次）</h3><span class="alloc">理科200点の½・記述</span></div>
+        <p>大問5つ・記述式。難易度は標準。<strong>理由説明・複合問題</strong>が問われる。</p>
+        <div class="tips"><b>対策：</b>宇宙一＋基礎問題精講（または学校傍用）の徹底で十分戦える。「なぜそうなるか」を言葉で説明するアウトプットを意識。</div>
+      </div>
+      <div class="card subj" style="border-top-color:var(--c-science)">
+        <div class="s-head"><h3>生物（二次）</h3><span class="alloc">理科200点の½・記述</span></div>
+        <p>大問5つ（4・5は選択問題）。全分野から満遍なく、<strong>進化・系統が頻出</strong>。</p>
+        <div class="tips"><b>対策：</b>基礎問題精講生物＋大森徹の最強講義で知識の抜けを潰す。論述は用語の正確な暗記が土台。</div>
+      </div>
+      <div class="card subj" style="border-top-color:var(--c-kokugo)">
+        <div class="s-head"><h3>国語（共テ）</h3><span class="alloc">200点 — 共テ最重量級</span></div>
+        <p>共テで理科と並ぶ最大配点。二次で挽回できないため<strong>共テ国語が実質的な合否の分かれ目</strong>になりやすい。</p>
+        <div class="tips"><b>対策：</b>8月からのエース課題に全面的に従う。古文単語・文法・漢文句形は毎日枠で早めに暗記を回し始める。</div>
+      </div>
+      <div class="card subj" style="border-top-color:var(--c-shakai)">
+        <div class="s-head"><h3>公共・倫理（共テ）</h3><span class="alloc">100点・初学</span></div>
+        <p>初学スタートでも8月開始で間に合う設計。暗記中心で得点が安定しやすい科目。</p>
+        <div class="tips"><b>対策：</b>課題の講義型参考書→一問一答のアウトプットを繰り返す。直前期の伸びしろが大きいので焦らない。情報Ⅰは香川大では点数化されないため優先度は最低限でOK（受験は必要）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== エース5原則 ===== -->
+  <section>
+    <h2><span class="num">04</span>エアカ戦術 — ブレない5原則</h2>
+    <p class="lead">迷ったらここに戻る。成績を分けるのは問題集の違いではなく「取り組み方の徹底度」。</p>
+    <div class="card ace">
+      <ul>
+        <li><span class="no">1</span><strong>アウトプット</strong> — 答えを隠して自力で再現。読むだけ・写すだけは効果ゼロ<small>数学は計算過程まで、英単語は日本語を隠して</small></li>
+        <li><span class="no">2</span><strong>解法をそのまま習得</strong> — 自己流NG。わからなければすぐ解説→再現<small>別解で満足せず模範解法も習得する</small></li>
+        <li><span class="no">3</span><strong>量を減らして早く1周、5周以上繰り返す</strong><small>習得度95%以上で安定して合格圏。70%では伸びない</small></li>
+        <li><span class="no">4</span><strong>わからない問題は飛ばす</strong> — 質問より暗記<small>合格者154名の質問数はゼロ</small></li>
+        <li><span class="no">5</span><strong>毎週の面談で優先順位を確認、模試で成績確認</strong><small>メイン課題は1教科。毎日課題（単語・文法・計算）30分は別枠</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 今週のチェックリスト ===== -->
+  <section>
+    <h2><span class="num">05</span>いま（7月）やることチェックリスト</h2>
+    <p class="lead">チェックは自動保存されます。</p>
+    <div class="card check" id="checklist"></div>
+  </section>
+
+</div>
+
+<div id="tooltip"></div>
+
+<footer>
+  <div class="fight">🌸 基礎の徹底だけで医学部は受かる。焦らず、課題を、95%まで。🌸</div>
+  <div>配点・日程は2026年度実績と2027年度予定に基づく参考値。8月下旬公表の募集要項で必ず最終確認すること。</div>
+</footer>
+
+<script>
+// ===== カウントダウン =====
+const targets = [
+  { id: 'cd-suisen', date: new Date(2026, 10, 21) },
+  { id: 'cd-kyote',  date: new Date(2027, 0, 16) },
+  { id: 'cd-zenki',  date: new Date(2027, 1, 25) },
+];
+const today = new Date(); today.setHours(0,0,0,0);
+targets.forEach(t => {
+  const d = Math.ceil((t.date - today) / 86400000);
+  document.getElementById(t.id).innerHTML =
+    d > 0 ? `${d}<small> 日</small>` : (d === 0 ? '本番！' : '終了');
+});
+
+// 全体進捗（7/11 → 2/25）
+const start = new Date(2026, 6, 11), goal = new Date(2027, 1, 25);
+const pct = Math.min(100, Math.max(0, (today - start) / (goal - start) * 100));
+document.getElementById('journey-fill').style.width = pct.toFixed(1) + '%';
+document.getElementById('journey-cap').textContent =
+  `受験勉強ラストスパート ${pct.toFixed(0)}% 経過（7/11 → 前期 2/25）`;
+
+// ===== 配点チャート =====
+const COLORS = {
+  '英語': 'var(--c-english)', '数学': 'var(--c-math)', '理科': 'var(--c-science)',
+  '国語': 'var(--c-kokugo)', '地歴公民': 'var(--c-shakai)', '面接': 'var(--c-mensetsu)',
+};
+const LIGHT_FILLS = ['数学', '理科'];  // 明るい色 → 濃いインクのラベル
+function renderBar(elId, data, total) {
+  const el = document.getElementById(elId);
+  data.forEach(d => {
+    const seg = document.createElement('div');
+    seg.className = 'seg' + (LIGHT_FILLS.includes(d.name) ? ' ink-dark' : '');
+    seg.style.width = (d.pts / total * 100) + '%';
+    seg.style.background = COLORS[d.name];
+    seg.innerHTML = `<span class="s-name">${d.name}</span><span class="s-pts">${d.pts}</span>`;
+    seg.dataset.tip = `${d.name} ${d.pts}点（${(d.pts/total*100).toFixed(0)}%）`;
+    el.appendChild(seg);
+  });
+}
+renderBar('bar-kyote', [
+  { name: '英語', pts: 100 }, { name: '数学', pts: 100 }, { name: '理科', pts: 200 },
+  { name: '国語', pts: 200 }, { name: '地歴公民', pts: 100 },
+], 700);
+renderBar('bar-niji', [
+  { name: '英語', pts: 200 }, { name: '数学', pts: 200 }, { name: '理科', pts: 200 },
+  { name: '面接', pts: 100 },
+], 700);
+
+// ツールチップ
+const tip = document.getElementById('tooltip');
+document.addEventListener('mousemove', e => {
+  const seg = e.target.closest('.seg');
+  if (seg) {
+    tip.textContent = seg.dataset.tip;
+    tip.style.opacity = 1;
+    tip.style.left = (e.clientX + 12) + 'px';
+    tip.style.top = (e.clientY - 34) + 'px';
+  } else { tip.style.opacity = 0; }
+});
+
+// ===== タイムライン =====
+const phases = [
+  {
+    period: '7月中旬 〜 8月末', title: '夏 — 英数理を「95%」に仕上げる',
+    from: [2026, 6, 1], to: [2026, 7, 31],
+    items: [
+      { t: '<strong>7月中旬・終業式</strong>：評定確定（4.9見込み）→ 担任に推薦の意思を正式に伝える', key: true },
+      { t: '英数理のエース課題を継続 — 夏が基礎問題集を5周・習得度95%に上げる最大のチャンス' },
+      { t: '毎日課題（英単語・英文法・計算）30分は絶対に切らさない' },
+      { t: '<strong>8月頃</strong>：国語・公共倫理・情報の課題スタート（公共倫理は初学 → 講義型参考書から）' },
+      { t: '<strong>8月下旬</strong>：香川大2027年度推薦募集要項の公表 → 要件・配点を最終確認', key: true },
+      { t: '8月の共テ模試を受験 → 分析（成績確認は模試のみ）' },
+    ],
+  },
+  {
+    period: '9月 〜 10月', title: '秋 — 校内推薦手続き＆共テ科目を軌道に',
+    from: [2026, 8, 1], to: [2026, 9, 31],
+    items: [
+      { t: '<strong>校内推薦手続き</strong>（推薦願・校内選考）— 学校の締切を必ず確認', key: true },
+      { t: '志望理由書の作成（なぜ医師か・なぜ香川大か）— 面接の土台になる' },
+      { t: '英数理は反復継続、国社の比重を毎週の課題に沿って上げる' },
+      { t: '10月の全統共テ模試・記述模試を受験 → 共テ75%への距離を測る' },
+      { t: '過去問にはまだ手を出さない（エース原則：課題優先）' },
+    ],
+  },
+  {
+    period: '11月1日 〜 11月21日', title: '推薦本番 — 出願と小論文・面接',
+    from: [2026, 10, 1], to: [2026, 10, 21],
+    items: [
+      { t: '<strong>11月2日〜9日：出願</strong>（調査書・推薦書・志望理由書）', key: true },
+      { t: '小論文対策：医療系テーマの型を練習（2〜3週間で集中的に）' },
+      { t: '面接練習：学校・エースの面談を活用。志望理由書ベースで想定問答' },
+      { t: '<strong>11月21日：推薦試験本番</strong>（小論文・面接）— でも合否は共テで決まる。平常心で', key: true },
+    ],
+  },
+  {
+    period: '11月22日 〜 1月17日', title: '共テ全振り — 75〜80%を取りに行く',
+    from: [2026, 10, 22], to: [2027, 0, 17],
+    items: [
+      { t: '推薦試験後は即・共テモードへ切替。国語・公共倫理・理科を最優先', key: true },
+      { t: '12月：2学期期末（定期テスト対策は優先してよい）' },
+      { t: '12月後半〜：共テ予想問題パック・過去問で時間配分の練習' },
+      { t: '<strong>1月16日・17日：共通テスト本番</strong> — 目標75〜80%（推薦合格圏）', key: true },
+    ],
+  },
+  {
+    period: '1月18日 〜 2月25日', title: '二次対策 — 記述力で勝ち切る',
+    from: [2027, 0, 18], to: [2027, 1, 25],
+    items: [
+      { t: '自己採点 → 共テリサーチ → <strong>前期出願（1月末〜2月上旬）</strong>', key: true },
+      { t: '手元の2025年度過去問（英数化生）に着手 — 90分の時間感覚を作る' },
+      { t: '英語：自由英作文を毎日1本。数学：記述答案を書き切る練習。理科：論述の言葉の練習' },
+      { t: '<strong>2月10日：推薦合格発表</strong> — 合格ならここでゴール🌸', key: true },
+      { t: '<strong>2月25日：前期試験本番</strong>（英数理各200点＋面接100点）', key: true },
+    ],
+  },
+  {
+    period: '3月上旬', title: 'サクラサク 🌸',
+    from: [2027, 2, 1], to: [2027, 2, 31],
+    items: [ { t: '前期合格発表。4月から白衣への第一歩！' } ],
+  },
+];
+const tl = document.getElementById('timeline');
+phases.forEach(p => {
+  const from = new Date(...p.from), to = new Date(...p.to);
+  const cls = today > to ? 'done' : (today >= from ? 'now' : '');
+  const div = document.createElement('div');
+  div.className = 'phase ' + cls;
+  div.innerHTML = `<div class="card">
+    <div class="ph-head">
+      <span class="ph-period">${p.period}</span>
+      <span class="ph-title">${p.title}</span>
+      ${cls === 'now' ? '<span class="badge">いまココ</span>' : ''}
+    </div>
+    <ul>${p.items.map(i => `<li${i.key ? ' class="key"' : ''}>${i.t}</li>`).join('')}</ul>
+  </div>`;
+  tl.appendChild(div);
+});
+
+// ===== チェックリスト（localStorage保存） =====
+const tasks = [
+  '終業式で評定平均を確認する（担任の先生に出してもらう）',
+  '担任の先生に「香川大医学部の学校推薦を受けたい」と伝える',
+  '校内推薦の手続き・締切を進路指導室で確認する',
+  '英数理のエース課題を今週分完了して報告する',
+  '毎日課題（英単語・英文法・計算）を毎日30分続ける',
+  '8月の共テ模試に申し込む',
+];
+const cl = document.getElementById('checklist');
+const KEY = 'kagawa-checklist-v1';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+tasks.forEach((t, i) => {
+  const label = document.createElement('label');
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.checked = !!saved[i];
+  cb.addEventListener('change', () => {
+    saved[i] = cb.checked;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    updateProg();
+  });
+  const span = document.createElement('span');
+  span.textContent = t;
+  label.append(cb, span);
+  cl.appendChild(label);
+});
+const prog = document.createElement('div');
+prog.className = 'prog';
+cl.appendChild(prog);
+function updateProg() {
+  const done = tasks.filter((_, i) => saved[i]).length;
+  prog.textContent = done === tasks.length
+    ? '✅ 全部完了！えらい！🌸'
+    : `${done} / ${tasks.length} 完了`;
+}
+updateProg();
+</script>
+</body>
+</html>
